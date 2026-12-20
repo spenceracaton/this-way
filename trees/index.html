@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A preview of a neighborhood map for favorite trees in Old Northeast, St. Petersburg.">
+  <title>Trees of Old Northeast</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./trees.css">
+  <script src="./vendor/leaflet/leaflet.js" defer></script>
+  <script type="module" src="./trees.mjs"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">St. Petersburg, Florida</p>
+      <p class="preview">Preview · sample pins</p>
+      <h1>Trees of Old Northeast</h1>
+      <p class="dek">A neighborhood map of the trees we love.</p>
+    </header>
+    <div class="layout">
+      <section class="map-frame" aria-label="Explore the trees">
+        <div id="map" tabindex="0" role="region" aria-label="Interactive Old Northeast tree map" aria-busy="true"></div>
+        <p id="map-status" role="status">Loading the neighborhood map…</p>
+        <button id="reset" class="reset" type="button" hidden>Reset map</button>
+      </section>
+      <aside class="sidebar" aria-label="Tree details and list">
+        <section id="details" class="card" aria-labelledby="selected-name" hidden>
+          <div class="card-head">
+            <p class="eyebrow" id="selected-label"></p>
+            <button id="close" type="button" aria-label="Close tree details">×</button>
+          </div>
+          <h2 id="selected-name" tabindex="-1"></h2>
+          <p id="species" class="species" hidden></p>
+          <figure id="tree-photo" hidden><img id="photo-image" alt=""><figcaption id="photo-credit" hidden></figcaption></figure>
+          <p id="description" class="description" hidden></p>
+        </section>
+        <section class="directory" aria-labelledby="directory-title">
+          <h2 id="directory-title">On the map</h2>
+          <p class="hint">Tap a pin or pick a tree below.</p>
+          <ol id="tree-list"></ol>
+        </section>
+      </aside>
+    </div>
+    <footer>These are example locations, not verified tree listings. <span>Built with This Way.</span></footer>
+  </main>
+</body>
+</html>
