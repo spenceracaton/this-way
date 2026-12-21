@@ -13,6 +13,9 @@
   {
     "id": "sample-pin",
     "lat": 27.7851,
-    "lng": -82.6301
+    "lng": -82.6301,
+    "photo": "sample-magnolia.svg",
+    "photoAlt": "Illustration of a flowering magnolia beside a sidewalk",
+    "photoCredit": "Sample illustration · not a photo of this location"
   }
 ]

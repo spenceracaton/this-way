@@ -14,10 +14,7 @@ python3 -m http.server 5174 --bind 127.0.0.1 --directory /tmp/old-ne-trees-previ
 
 Open http://127.0.0.1:5174/. Use a fresh output directory for each build.
 
-Each approved tree needs a stable ID and exact latitude/longitude. Name, species,
-description and image are optional. The sample image is an illustration. For a
-real photo, include publish permission, meaningful alt text and credit. Add approved
-image files to the build's asset list. Do not include contributor contact information,
+Each approved tree needs a stable ID, exact latitude/longitude, and at least one photo cleared for publication with meaningful alt text. Name, species and description are optional. Keep approved photo files next to the data as WebP, JPEG, or PNG, and include credit when applicable. The build copies only the referenced images and rejects missing ones. SVG is reserved for the two clearly labeled demo illustrations. Do not include contributor contact information,
 draft nominations, or any Fright This Way records in the public dataset.
 
 The output is an allowlisted static bundle: no API, database, secrets, or unrelated

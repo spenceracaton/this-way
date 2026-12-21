@@ -39,7 +39,9 @@ for (const [name, nominalEngine, options] of cases) {
     await page.getByRole('button', {name:'Close tree details'}).click();
     await page.locator('[data-pin=sample-pin]').click();
     assert.equal(await page.locator('#selected-name').textContent(), 'Tree 2');
-    for (const id of ['#species','#tree-photo','#description']) assert.equal(await page.locator(id).isVisible(), false);
+    assert.equal(await page.locator('#tree-photo').isVisible(), true);
+    await page.locator('#photo-image').evaluate(img=>img.decode());
+    for (const id of ['#species','#description']) assert.equal(await page.locator(id).isVisible(), false);
     await page.getByRole('button', {name:'Close tree details'}).click();
     const listButton = page.getByRole('button', {name:'The shade tree', exact:true});
     await listButton.click();

@@ -3,7 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
-const appFiles = ['index.html', 'trees.css', 'trees.mjs', 'trees.json', 'sample-oak.svg'];
+const appFiles = ['index.html', 'trees.css', 'trees.mjs', 'trees.json'];
+const sampleImages = new Set(['sample-oak.svg', 'sample-magnolia.svg']);
 const sharedFiles = [
   'map-view.mjs', 'coordinates.mjs', 'data/neighborhood.json', 'data/provenance.json',
   'assets/old-northeast.webp', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
@@ -32,8 +33,15 @@ export async function buildTrees(output) {
     const { x, y } = project(row, area.projection);
     const { left, top, right, bottom } = area.bounds;
     if (x < left || x > right || y < top || y > bottom) throw new Error('Tree pin outside the map: ' + row.id);
-    if (row.photo && (!/^[\w-]+\.(?:svg|webp|jpeg|jpg|png)$/.test(row.photo)
-        || !(await stat(resolve(target, row.photo))).isFile())) throw new Error('Missing or invalid local photo: ' + row.id);
+    if (typeof row.photo !== 'string' || !/^[a-zA-Z0-9_-]+[.](?:webp|jpeg|jpg|png|svg)$/.test(row.photo)
+        || (row.photo.endsWith('.svg') && !sampleImages.has(row.photo))) {
+      throw new Error('Each tree requires a local photo: ' + row.id);
+    }
+    if (typeof row.photoAlt !== 'string' || !row.photoAlt.trim()) throw new Error('Photo requires alt text: ' + row.id);
+    if (!(await stat(resolve(repo, 'trees', row.photo)).catch(() => null))?.isFile()) {
+      throw new Error('Photo file not found: ' + row.id);
+    }
+    await copy('trees/' + row.photo, row.photo);
   }
   return target;
 }
