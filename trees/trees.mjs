@@ -3,7 +3,7 @@ import { createMap } from './map-view.mjs';
 const $ = (id) => document.getElementById(id);
 let map;
 let lastTrigger;
-let dataReady = false;
+const sheetLayout = matchMedia('(max-width: 720px), (max-height: 540px)');
 
 function showText(id, value) {
   const el = $(id);
@@ -14,25 +14,21 @@ function showText(id, value) {
 function showTree(tree) {
   const panel = $('details');
   panel.hidden = !tree;
-  for (const button of $('tree-list').querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(tree?.id === button.dataset.tree));
+  const img = $('photo-image');
+  if (!tree) {
+    img.removeAttribute('src');
+    return;
   }
-  if (!tree) return;
-  lastTrigger = document.activeElement.closest?.('[data-tree], [data-pin]') ?? lastTrigger;
-  showText('selected-label', `Tree ${tree.label}`);
+  lastTrigger = $('map').querySelector('[data-pin="' + CSS.escape(tree.id) + '"]');
+  showText('selected-label', `Tree ${tree.label} · sample`);
   showText('selected-name', tree.name);
   showText('species', tree.species);
   showText('description', tree.description);
-  const img = $('photo-image');
-  $('tree-photo').hidden = !tree.photo;
-  if (tree.photo) {
-    img.src = tree.photo;
-    img.alt = tree.photoAlt || tree.name;
-    showText('photo-credit', tree.photoCredit);
-  } else {
-    img.removeAttribute('src');
-    img.alt = '';
-  }
+  img.src = tree.photo;
+  img.alt = tree.photoAlt;
+  showText('photo-credit', tree.photoCredit);
+  panel.scrollTop = 0;
+  $('selected-name').focus({ preventScroll:true });
 }
 
 async function getJson(path) {
@@ -48,32 +44,25 @@ async function start() {
   const pins = rows.map((row, index) => ({
     ...row, label: String(index + 1), name: row.name?.trim() || `Tree ${index + 1}`
   }));
-  for (const tree of pins) {
-    const item = document.createElement('li');
-    const button = document.createElement('button');
-    const number = document.createElement('span');
-    number.textContent = tree.label;
-    number.className = 'number';
-    number.setAttribute('aria-hidden', 'true');
-    button.type = 'button';
-    button.dataset.tree = tree.id;
-    button.setAttribute('aria-pressed', 'false');
-    button.append(number, document.createTextNode(tree.name));
-    button.addEventListener('click', () => {
-      lastTrigger = button;
-      if (map) map.select(tree.id); else showTree(tree);
-      $('selected-name').focus({ preventScroll:true });
-    });
-    item.append(button);
-    $('tree-list').append(item);
-  }
-  dataReady = true;
   const artwork = new Image();
   artwork.alt = 'Illustrated street map of Old Northeast';
   artwork.src = new URL(area.rasterArtwork, new URL('./', location.href)).href;
   await artwork.decode();
   map = createMap({
     leaflet: window.L, element: $('map'), area, pins, artwork, onSelect: showTree,
+    openingCamera: (width, height) => {
+      const {left,right,top,bottom} = area.overviewBounds || area.bounds;
+      const mapWidth = right-left, mapHeight = bottom-top;
+      const scale = Math.min(Math.max(width / mapWidth, height / mapHeight), height / (mapHeight * .62));
+      return {x:(left+right)/2, y:(top+bottom)/2, zoom:Math.log2(scale)};
+    },
+    selectionInsets: () => {
+      const card = $('details');
+      if (card.hidden) return null;
+      return sheetLayout.matches
+        ? {left:34,top:48,right:52,bottom:card.offsetHeight + 48}
+        : {left:36,top:48,right:card.offsetWidth + 50,bottom:35};
+    },
     preferNearestPin: true
   });
   $('map-status').hidden = true;
@@ -82,17 +71,16 @@ async function start() {
 
 function closeTree(restoreFocus) {
   if ($('details').hidden) return;
-  if (map) map.select(null); else showTree(null);
+  map?.select(null);
   if (restoreFocus && lastTrigger?.isConnected) lastTrigger.focus({preventScroll:true});
 }
 
 $('close').addEventListener('click', () => closeTree(true));
 $('reset').addEventListener('click', () => map?.reset());
+$('photo-image').addEventListener('load', () => map?.revealSelection());
 $('details').addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeTree(true);
 });
 start().catch(() => {
-  $('map-status').textContent = dataReady
-    ? 'Map unavailable. You can still use the tree list.'
-    : 'Tree map unavailable. Try reloading the page.';
+  $('map-status').textContent = 'Tree map unavailable. Try reloading the page.';
 }).finally(() => $('map').setAttribute('aria-busy', 'false'));

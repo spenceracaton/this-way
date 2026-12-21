@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const appFiles = ['index.html', 'trees.css', 'trees.mjs', 'trees.json'];
-const sampleImages = new Set(['sample-oak.svg', 'sample-magnolia.svg']);
+const sampleImages = new Set(['sample-oak.svg', 'sample-magnolia.svg', 'sample-palm.svg', 'sample-pine.svg', 'sample-royal.svg']);
 const sharedFiles = [
   'map-view.mjs', 'coordinates.mjs', 'data/neighborhood.json', 'data/provenance.json',
   'assets/old-northeast.webp', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',

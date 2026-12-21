@@ -17,5 +17,37 @@
     "photo": "sample-magnolia.svg",
     "photoAlt": "Illustration of a flowering magnolia beside a sidewalk",
     "photoCredit": "Sample illustration · not a photo of this location"
+  },
+  {
+    "id": "sample-palm",
+    "lat": 27.794,
+    "lng": -82.6324,
+    "name": "The tall palm",
+    "species": "Sabal palm",
+    "photo": "sample-palm.svg",
+    "photoAlt": "Illustration of a sabal palm",
+    "photoCredit": "Sample illustration · not a photo of this location",
+    "description": "Look up for the fan-shaped leaves above the street."
+  },
+  {
+    "id": "sample-pine",
+    "lat": 27.7874,
+    "lng": -82.6274,
+    "name": "The feathery pine",
+    "species": "Longleaf pine",
+    "photo": "sample-pine.svg",
+    "photoAlt": "Illustration of a longleaf pine",
+    "photoCredit": "Sample illustration · not a photo of this location"
+  },
+  {
+    "id": "sample-royal",
+    "lat": 27.7829,
+    "lng": -82.6328,
+    "name": "The fiery canopy",
+    "species": "Royal poinciana",
+    "photo": "sample-royal.svg",
+    "photoAlt": "Illustration of a royal poinciana",
+    "photoCredit": "Sample illustration · not a photo of this location",
+    "description": "A broad canopy that steals the show when it blooms."
   }
 ]

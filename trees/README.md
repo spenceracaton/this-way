@@ -1,6 +1,6 @@
 # Trees of Old Northeast
 
-An independent, static preview of the HONNA favorite-tree map. The two pins are
+An independent, static preview of the HONNA favorite-tree map. The five pins are
 fictional examples placed to exercise the interface, not actual or approved trees.
 The illustrated Old Northeast basemap and Leaflet renderer are shared with This Way.
 The app entry point is deliberately outside the other site's public directory.
@@ -14,7 +14,7 @@ python3 -m http.server 5174 --bind 127.0.0.1 --directory /tmp/old-ne-trees-previ
 
 Open http://127.0.0.1:5174/. Use a fresh output directory for each build.
 
-Each approved tree needs a stable ID, exact latitude/longitude, and at least one photo cleared for publication with meaningful alt text. Name, species and description are optional. Keep approved photo files next to the data as WebP, JPEG, or PNG, and include credit when applicable. The build copies only the referenced images and rejects missing ones. SVG is reserved for the two clearly labeled demo illustrations. Do not include contributor contact information,
+Each approved tree needs a stable ID, exact latitude/longitude, and at least one photo cleared for publication with meaningful alt text. Name, species and description are optional. Keep approved photo files next to the data as WebP, JPEG, or PNG, and include credit when applicable. The build copies only the referenced images and rejects missing ones. SVG is reserved for the clearly labeled demo illustrations. Do not include contributor contact information,
 draft nominations, or any Fright This Way records in the public dataset.
 
 The output is an allowlisted static bundle: no API, database, secrets, or unrelated
